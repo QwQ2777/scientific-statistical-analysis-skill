@@ -1,0 +1,29 @@
+{
+  "case_id": "<EXACT case_id FROM /input/case.json>",
+  "status": "completed",
+  "summary": "Concise, assumption-checked scientific summary reporting effect sizes, units, 95% CIs, adjusted p-values, and sensitivity stability.",
+  "output_contract_note": "Include EVERY field declared in /input/case.json -> output_contract at top level in addition to these provenance fields.",
+  "artifacts": [
+    {"role": "statistical_results_json", "path": "/app/output/statistical_results.json", "sha256": "<SHA-256>"},
+    {"role": "statistical_report_md", "path": "/app/output/statistical_report.md", "sha256": "<SHA-256>"},
+    {"role": "verification_report", "path": "/app/output/verification_report.json", "sha256": "<SHA-256>"},
+    {"role": "run_manifest", "path": "/app/output/run_manifest.json", "sha256": "<SHA-256>"}
+  ],
+  "sources": [
+    {"path": "/input/<data_or_sqlite_file>", "sha256": "<SHA-256>", "role": "raw_input_source"}
+  ],
+  "change_records": {
+    "preprocessing_spec": "/app/work/analysis_spec.json",
+    "sample_accounting": {"n_raw_rows": 0, "n_exact_duplicate_extra_rows": 0, "n_analyzed_rows": 0},
+    "exceptions_json": "/app/output/exceptions.json"
+  },
+  "uncertainty": [
+    "Explicitly state any failed statistical assumptions, outlier/duplicate sensitivity shifts, high missingness, unspecified units, or observational non-causal boundaries."
+  ],
+  "verification": {
+    "overall_status": "PASS",
+    "passed_checks": 9,
+    "total_checks": 9,
+    "verification_report": "/app/output/verification_report.json"
+  }
+}

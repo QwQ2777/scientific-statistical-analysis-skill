@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "description": "Declarative statistical analysis plan for scripts/stats_engine.py.",
+  "seed": 42,
+  "bootstrap_resamples": 1000,
+  "source": {
+    "type": "sqlite",
+    "db_path": "/input/example.db",
+    "query": "SELECT * FROM measurements",
+    "numeric_columns": ["outcome_y", "predictor_x1", "predictor_x2"],
+    "categorical_columns": ["group_label", "status_flag"]
+  },
+  "units": {
+    "outcome_y": "MPa",
+    "predictor_x1": "kg/m^3",
+    "predictor_x2": "days"
+  },
+  "preprocessing": {
+    "duplicate_policy": "keep_with_sensitivity",
+    "missing_tokens": ["NA", "N/A", "ND", "NR", ""]
+  },
+  "analyses": [
+    {
+      "id": "desc_by_group",
+      "type": "descriptive",
+      "group_col": "group_label",
+      "columns": ["outcome_y", "predictor_x1"]
+    },
+    {
+      "id": "multi_group_y",
+      "type": "multi_group_independent",
+      "outcome": "outcome_y",
+      "group_col": "group_label"
+    },
+    {
+      "id": "corr_y",
+      "type": "correlation",
+      "outcome": "outcome_y",
+      "predictors": ["predictor_x1", "predictor_x2"]
+    },
+    {
+      "id": "ols_y",
+      "type": "ols_regression",
+      "outcome": "outcome_y",
+      "predictors": ["predictor_x1", "predictor_x2"]
+    }
+  ]
+}

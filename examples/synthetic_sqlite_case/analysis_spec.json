@@ -1,0 +1,60 @@
+{
+  "_notice": "SYNTHETIC EXAMPLE ONLY — NOT FORMAL BENCHMARK DATA",
+  "schema_version": "1.0",
+  "seed": 42,
+  "bootstrap_resamples": 600,
+  "source": {
+    "type": "csv",
+    "path": "examples/synthetic_sqlite_case/synthetic_sample.csv",
+    "numeric_columns": ["baseline_score", "post_score", "dose_mg_l", "biomarker_y"],
+    "categorical_columns": ["sample_id", "group_arm", "responder"]
+  },
+  "units": {
+    "baseline_score": "score_pts",
+    "post_score": "score_pts",
+    "dose_mg_l": "mg/L",
+    "biomarker_y": "ng/mL"
+  },
+  "preprocessing": {
+    "duplicate_policy": "keep_with_sensitivity"
+  },
+  "analyses": [
+    {
+      "id": "desc_by_arm",
+      "type": "descriptive",
+      "group_col": "group_arm",
+      "columns": ["biomarker_y", "post_score"]
+    },
+    {
+      "id": "multi_arm_biomarker",
+      "type": "multi_group_independent",
+      "outcome": "biomarker_y",
+      "group_col": "group_arm",
+      "groups": ["Control", "LowDose", "HighDose"]
+    },
+    {
+      "id": "paired_pre_post",
+      "type": "two_group_paired",
+      "col_a": "post_score",
+      "col_b": "baseline_score"
+    },
+    {
+      "id": "corr_biomarker",
+      "type": "correlation",
+      "outcome": "biomarker_y",
+      "predictors": ["dose_mg_l", "baseline_score"]
+    },
+    {
+      "id": "ols_biomarker",
+      "type": "ols_regression",
+      "outcome": "biomarker_y",
+      "predictors": ["dose_mg_l", "baseline_score"]
+    },
+    {
+      "id": "contingency_arm_responder",
+      "type": "contingency_table",
+      "row_col": "group_arm",
+      "col_col": "responder"
+    }
+  ]
+}

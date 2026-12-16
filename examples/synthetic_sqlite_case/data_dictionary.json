@@ -1,0 +1,14 @@
+{
+  "_notice": "SYNTHETIC EXAMPLE ONLY — NOT FORMAL BENCHMARK DATA",
+  "dataset_title": "Synthetic Three-Arm Dose-Response Biomarker Example",
+  "primary_key_note": "Row P12 appears twice intentionally to illustrate exact-duplicate detection and sensitivity analysis.",
+  "fields": [
+    {"name": "sample_id", "type": "identifier", "unit": null},
+    {"name": "group_arm", "type": "categorical", "levels": ["Control", "LowDose", "HighDose"]},
+    {"name": "baseline_score", "type": "numeric", "unit": "score_pts"},
+    {"name": "post_score", "type": "numeric", "unit": "score_pts"},
+    {"name": "dose_mg_l", "type": "numeric", "unit": "mg/L"},
+    {"name": "biomarker_y", "type": "numeric", "unit": "ng/mL", "note": "Contains 2 missing entries and 1 extreme value (28.5 in LowDose)."},
+    {"name": "responder", "type": "categorical", "levels": ["No", "Yes"]}
+  ]
+}
